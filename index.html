@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Shahabul Alam | Hydrologic modeling, floods and droughts</title>
+<meta name="description" content="Md Shahabul Alam, Assistant Professor of Civil Engineering at the University of West Florida. Hydrologic modeling, flood and drought prediction, and model evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Colors: change these to restyle the whole site ---------- */
+:root{
+  --bg:#fbfcfb; --ink:#17252b; --muted:#566a72; --line:#d6e0e1;
+  --water:#0b6480; --fill:#0b648022; --rain:#7fa9b5; --panel:#eef4f4;
+}
+:root[data-theme="dark"]{
+  --bg:#10191d; --ink:#e4ecec; --muted:#9db0b5; --line:#2b3b41;
+  --water:#6cc3dc; --fill:#6cc3dc26; --rain:#4d7683; --panel:#18252a;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:14rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Public Sans",system-ui,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,2.9rem);margin:0 0 .5rem}
+h2{font-size:1.45rem;margin:3rem 0 1rem}
+h3{font-size:1.12rem;margin:0 0 .35rem}
+p{margin:0 0 1.1rem;max-width:68ch}
+a{color:var(--water);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.2rem;padding-top:.7rem;padding-bottom:.7rem}
+.brand{font:700 1.08rem Bitter,Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:.1rem 1.05rem}
+nav a{color:var(--ink);text-decoration:none;font-size:.96rem;padding:.35rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--water)}
+nav a[aria-current]{color:var(--water);border-color:var(--water)}
+button{font:inherit;font-size:.92rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:.35rem .75rem;cursor:pointer}
+button:hover{border-color:var(--water)}
+button[aria-pressed="true"]{background:var(--water);border-color:var(--water);color:var(--bg)}
+
+.hero{padding-top:2.6rem}
+.lead{font-size:1.3rem;line-height:1.5;margin:1rem 0 1.4rem;max-width:40ch}
+.chart{display:block;width:100%;height:auto}
+.chart text{font:400 12px "Public Sans",system-ui,sans-serif;fill:var(--muted)}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:2.6rem;margin-top:2.4rem;align-items:start}
+.bio.nophoto{grid-template-columns:1fr}
+.bio.nophoto figure{display:none}
+figure{margin:0}
+.bio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+figcaption{margin-top:.6rem}
+.links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;padding:0;margin:0;list-style:none}
+
+.rows{list-style:none;margin:0;padding:0}
+.rows>li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.2rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.rows>li:last-child{border-bottom:1px solid var(--line)}
+.when{color:var(--muted);font-variant-numeric:tabular-nums}
+.title{font-weight:600}
+.item{padding:1.5rem 0;border-top:1px solid var(--line)}
+.item p:last-child{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem}
+.demo{background:var(--panel);border-radius:8px;padding:1.5rem}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-bottom:1.2rem}
+.controls label{display:block;font-size:.95rem}
+.controls output{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+.controls input{width:100%;accent-color:var(--water);margin-top:.5rem}
+.result{margin:1rem 0 0;font-variant-numeric:tabular-nums}
+.js section.page{display:none}
+.js section.page.on{display:block}
+section.page{padding-bottom:4rem}
+section.page>h1{margin-top:2.8rem;font-size:2.1rem}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.92rem}
+@media(max-width:700px){
+  .bio,.controls{grid-template-columns:1fr}
+  .chart text{font-size:24px}
+  .bio figure{order:-1;max-width:190px}
+  .rows>li{grid-template-columns:1fr;gap:.1rem}
+}
+</style>
+<script>
+document.documentElement.classList.add('js');
+try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#about">Md Shahabul Alam</a>
+  <nav aria-label="Pages">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#software">Software</a>
+    <a href="#demo">Demo</a>
+    <a href="#teaching">Teaching</a>
+  </nav>
+  <button id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+</div></header>
+
+<main class="wrap">
+
+<!-- ==================== ABOUT ==================== -->
+<section class="page" id="about">
+  <div class="hero">
+    <h1>Md Shahabul Alam</h1>
+    <p class="muted">Assistant Professor, Civil Engineering and Construction Management, University of West Florida</p>
+    <p class="lead">I study how well hydrologic models predict floods and droughts, and how to make them better.</p>
+    <svg class="chart" id="heroChart" viewBox="0 0 900 250" role="img" aria-label="Illustrative storm hydrograph: rainfall bars hang from the top and streamflow rises and recedes below"></svg>
+    <p class="small muted">An illustrative storm: rainfall from the top, streamflow below. <a href="#demo">Change the storm yourself</a>.</p>
+  </div>
+
+  <div class="bio">
+    <div>
+      <p>I am a hydrologist and civil engineer at the <a href="https://uwf.edu/hmcse/departments/civil-engineering-and-construction-management/">University of West Florida</a>, based on the Fort Walton Beach campus. My research covers hydrologic modeling, extreme flood and drought prediction, model evaluation, and the resilience of infrastructure to natural hazards.</p>
+      <p>I have more than 15 years of experience in research and the public sector in Bangladesh, Canada and the United States. Before joining UWF I was a Postdoctoral Fellow and Research Scientist at the Alabama Water Institute, University of Alabama, and a Postdoctoral Research Hydrologist at the Pacific Climate Impacts Consortium, University of Victoria. I began my career as an engineer with the Bangladesh Water Development Board.</p>
+      <p>Students interested in hydrologic modeling, floods and droughts are welcome to <a href="mailto:salam@uwf.edu">email me</a>.</p>
+      <ul class="links">
+        <li><a href="mailto:salam@uwf.edu">salam@uwf.edu</a></li>
+        <li><a href="https://scholar.google.com/citations?user=vH-jPHUAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-5423-5855">ORCID</a></li>
+        <li><a href="https://github.com/shahab122">GitHub</a></li>
+        <li><a href="https://uwf.edu/hmcse/departments/civil-engineering-and-construction-management/faculty/dr-md-shahabul-alam.html">UWF profile</a></li>
+      </ul>
+    </div>
+    <figure>
+      <!-- Uses your GitHub profile photo. To use another, upload photo.jpg and set src="photo.jpg" -->
+      <img src="https://github.com/shahab122.png?size=460" alt="Portrait of Md Shahabul Alam" onerror="this.closest('.bio').classList.add('nophoto')">
+      <figcaption class="small muted">Building 1, Room 152<br>Fort Walton Beach, FL</figcaption>
+    </figure>
+  </div>
+
+  <h2>News</h2>
+  <!-- To add news, copy one <li> line and edit it -->
+  <ul class="rows">
+    <li><span class="when">2026</span><span>Received a faculty award at the UWF Faculty Awards Celebration.</span></li>
+    <li><span class="when">2026</span><span>Presentation on tile-based calibration in the NextGen framework at the EWRI Congress.</span></li>
+    <li><span class="when">Feb 2026</span><span><a href="https://doi.org/10.1111/1752-1688.70093">Paper on evaluating hydrologic models under extreme events</a> published in JAWRA.</span></li>
+    <li><span class="when">Sep 2025</span><span><a href="https://doi.org/10.1016/j.envsoft.2025.106666">NextGen In A Box paper</a> published in Environmental Modelling &amp; Software.</span></li>
+    <li><span class="when">Aug 2025</span><span>Joined the University of West Florida as Assistant Professor.</span></li>
+  </ul>
+
+  <h2>Education</h2>
+  <ul class="rows">
+    <li><span class="when">Ph.D.</span><span>Civil, Geological and Environmental Engineering, University of Saskatchewan, Canada</span></li>
+    <li><span class="when">M.Sc.</span><span>Civil, Geological and Environmental Engineering, University of Saskatchewan, Canada</span></li>
+    <li><span class="when">Master</span><span>Water Resources Engineering, KU Leuven and VU Brussels, Belgium (VLIR-UOS scholarship)</span></li>
+    <li><span class="when">B.Sc.</span><span>Civil Engineering, Bangladesh University of Engineering and Technology (BUET)</span></li>
+  </ul>
+</section>
+
+<!-- ==================== RESEARCH ==================== -->
+<section class="page" id="research">
+  <h1>Research</h1>
+  <p>My work asks where hydrologic models fail during extremes, and what calibration, machine learning and better data can do about it.</p>
+
+  <div class="item"><h3>Judging models by floods and droughts</h3>
+    <p>A model can score well on average flow and still miss the events that matter most. The SEED-CSES framework identifies flood and drought events at gauges across the contiguous United States by return period, then measures how well a model reproduces them.</p>
+    <p class="small"><a href="https://doi.org/10.1111/1752-1688.70093">Alam et al., 2026, JAWRA</a></p></div>
+
+  <div class="item"><h3>Community modeling with the NextGen framework</h3>
+    <p>The Next Generation Water Resources Modeling Framework lets different models run side by side. I contribute to making it easier to use, and study how calibration choices, such as splitting a basin into land-cover tiles, affect streamflow predictions.</p>
+    <p class="small"><a href="https://doi.org/10.1016/j.envsoft.2025.106666">Patel et al., 2025, Environmental Modelling &amp; Software</a></p></div>
+
+  <div class="item"><h3>Machine learning to correct model bias</h3>
+    <p>Reservoirs, diversions and other local drivers create errors that national-scale models struggle to represent. Machine learning can learn those errors and correct National Water Model streamflow after the fact.</p>
+    <p class="small"><a href="https://doi.org/10.1016/j.envsoft.2025.106459">Naser Neisary et al., 2025, Environmental Modelling &amp; Software</a></p></div>
+
+  <div class="item"><h3>Climate change, extreme rainfall and water balance</h3>
+    <p>I have studied how a changing climate alters design rainfall in the Canadian Prairies and the long-term water balance of reclaimed oil sands mines, including how much of the uncertainty comes from the models themselves.</p>
+    <p class="small"><a href="https://doi.org/10.1016/j.jhydrol.2015.05.059">Alam and Elshorbagy, 2015, Journal of Hydrology</a></p></div>
+</section>
+
+<!-- ==================== PUBLICATIONS ==================== -->
+<section class="page" id="publications">
+  <h1>Publications</h1>
+  <div class="filters" role="group" aria-label="Filter publications by topic">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="eval" aria-pressed="false">Models and evaluation</button>
+    <button type="button" data-f="ml" aria-pressed="false">Machine learning</button>
+    <button type="button" data-f="climate" aria-pressed="false">Climate change</button>
+    <button type="button" data-f="mine" aria-pressed="false">Mine reclamation</button>
+  </div>
+  <!-- To add a paper, copy one <li>. data-t takes any of: eval ml climate mine -->
+  <ul class="rows" id="pubs">
+    <li data-t="eval"><span class="when">2026</span><div><div class="title"><a href="https://doi.org/10.1111/1752-1688.70093">Model-Agnostic Framework for Evaluating Hydrological Models Under Extreme Events Across the Contiguous United States</a></div><div><b>M. S. Alam</b>, R. Johnson, S. Naser Neisary, J. Halgren, S. Burian</div><div class="muted">Journal of the American Water Resources Association, 62, e70093</div></div></li>
+    <li data-t="eval"><span class="when">2025</span><div><div class="title"><a href="https://doi.org/10.1016/j.envsoft.2025.106666">NextGen In A Box (NGIAB): Open-Source Containerization of the NextGen Framework to Enable Community-Driven Hydrology Modeling</a></div><div>A. Patel, J. Halgren, Z. Wills, N. Frazier, and others including <b>M. S. Alam</b></div><div class="muted">Environmental Modelling &amp; Software, 193, 106666</div></div></li>
+    <li data-t="ml eval"><span class="when">2025</span><div><div class="title"><a href="https://doi.org/10.1016/j.envsoft.2025.106459">A Post-Processing Machine Learning Framework for Bias-Correcting National Water Model Outputs by Accounting for Dominant Streamflow Drivers</a></div><div>S. Naser Neisary, R. C. Johnson, <b>M. S. Alam</b>, S. J. Burian</div><div class="muted">Environmental Modelling &amp; Software, 190, 106459</div></div></li>
+    <li data-t="eval"><span class="when">2024, preprint</span><div><div class="title"><a href="https://doi.org/10.5194/egusphere-2023-3049">Equifinality Contaminates the Sensitivity Analysis of Process-Based Snow Models</a></div><div>T. Kshetri, A. Khatibi, Y. Mok, <b>M. S. Alam</b>, H. Liu, M. P. Clark</div><div class="muted">EGUsphere</div></div></li>
+    <li data-t="climate"><span class="when">2022</span><div><div class="title"><a href="https://doi.org/10.1088/2515-7620/ac4bab">Dynamics of Water-Energy-Food Nexus Interactions with Climate Change and Policy Options</a></div><div>L. Wu, A. Elshorbagy, <b>M. S. Alam</b></div><div class="muted">Environmental Research Communications, 4, 015009</div></div></li>
+    <li data-t="climate mine"><span class="when">2020</span><div><div class="title"><a href="https://doi.org/10.1007/s10230-020-00695-6">Using Statistical and Dynamical Downscaling to Assess Climate Change Impacts on Mine Reclamation Cover Water Balances</a></div><div><b>M. S. Alam</b>, S. L. Barbour, M. Huang, Y. Li</div><div class="muted">Mine Water and the Environment, 39, 699–715</div></div></li>
+    <li data-t="mine eval"><span class="when">2020</span><div><div class="title"><a href="https://doi.org/10.5194/hess-24-735-2020">Characterizing Uncertainty in the Hydraulic Parameters of Oil Sands Mine Reclamation Covers and Its Influence on Water Balance Predictions</a></div><div><b>M. S. Alam</b>, S. L. Barbour, M. Huang</div><div class="muted">Hydrology and Earth System Sciences, 24, 735–759</div></div></li>
+    <li data-t="climate mine"><span class="when">2018</span><div><div class="title"><a href="https://doi.org/10.1175/JHM-D-17-0230.1">The Impact of Climate Change on the Water Balance of Oil Sands Reclamation Covers and Natural Soil Profiles</a></div><div><b>M. S. Alam</b>, S. L. Barbour, A. Elshorbagy, M. Huang</div><div class="muted">Journal of Hydrometeorology, 19, 1731–1752</div></div></li>
+    <li data-t="climate"><span class="when">2015</span><div><div class="title"><a href="https://doi.org/10.1016/j.jhydrol.2015.05.059">Quantification of the Climate Change-Induced Variations in Intensity–Duration–Frequency Curves in the Canadian Prairies</a></div><div><b>M. S. Alam</b>, A. Elshorbagy</div><div class="muted">Journal of Hydrology, 527, 990–1005</div></div></li>
+  </ul>
+</section>
+
+<!-- ==================== SOFTWARE ==================== -->
+<section class="page" id="software">
+  <h1>Software</h1>
+  <div class="item"><h3>SEED: Streamflow Extreme Event Dataset Developer</h3>
+    <p>Python tools that find flood and drought events in streamflow records. SEED fits a Log-Pearson Type III distribution to annual maximum and minimum flows, assigns return periods, and passes the events to a model evaluation tool.</p>
+    <p class="small"><a href="https://github.com/shahab122/SEED-ROSET">Code on GitHub</a></p></div>
+  <div class="item"><h3>Community Streamflow Evaluation System (CSES)</h3>
+    <p>A tool for comparing simulated streamflow with observations at USGS gauges, for any model built on the NHDPlus river network.</p>
+    <p class="small"><a href="https://github.com/whitelightning450/Community-Streamflow-Evaluation-System">Code on GitHub</a></p></div>
+</section>
+
+<!-- ==================== DEMO ==================== -->
+<section class="page" id="demo">
+  <h1>Storm to streamflow</h1>
+  <p>The same storm can be harmless in one basin and a flood in another. Move the sliders to see how rainfall, land surface and basin response shape the flood peak for a 10 km² basin.</p>
+  <div class="demo">
+    <div class="controls">
+      <div><label for="p">Storm rainfall <output id="pO"></output></label><input id="p" type="range" min="20" max="250" step="5" value="100"></div>
+      <div><label for="cn">Curve number <output id="cnO"></output></label><input id="cn" type="range" min="50" max="98" step="1" value="75"></div>
+      <div><label for="lag">Basin lag <output id="lagO"></output></label><input id="lag" type="range" min="1" max="8" step="0.5" value="3"></div>
+    </div>
+    <svg class="chart" id="demoChart" viewBox="0 0 900 340" role="img" aria-label="Rainfall and simulated streamflow for the chosen storm"></svg>
+    <p class="result" id="result" aria-live="polite"></p>
+  </div>
+  <p class="small muted" style="margin-top:1.2rem">Runoff uses the SCS curve number method with initial abstraction of 0.2S. Routing uses a three-reservoir Nash cascade. The storm lasts 6 hours. A higher curve number means a less permeable surface. For teaching only, not for design.</p>
+</section>
+
+<!-- ==================== TEACHING ==================== -->
+<section class="page" id="teaching">
+  <h1>Teaching</h1>
+  <h2>University of West Florida</h2>
+  <ul class="rows">
+    <li><span class="when">EML 3011</span><span>Mechanics of Materials</span></li>
+    <li><span class="when">EML 3016</span><span>Thermal Fluid Systems II</span></li>
+  </ul>
+  <h2>University of Alabama, 2022–2025</h2>
+  <ul class="rows"><li><span class="when">CE 571</span><span>Hydrologic Forecasting Praxis Lab</span></li></ul>
+  <h2>University of Saskatchewan, 2013–2019</h2>
+  <p>CE 225, GE 121, CE 315, CE 319 and GE 348</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">© <span id="yr">2026</span> Md Shahabul Alam, University of West Florida, Fort Walton Beach, FL. <a href="mailto:salam@uwf.edu">salam@uwf.edu</a></div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.from(document.querySelectorAll(s))};
+  $('#yr').textContent=new Date().getFullYear();
+
+  /* pages */
+  function show(scroll){
+    var id=location.hash.slice(1), pages=$$('section.page');
+    if(!pages.some(function(p){return p.id===id})) id='about';
+    pages.forEach(function(p){p.classList.toggle('on',p.id===id)});
+    $$('nav a').forEach(function(a){a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    if(scroll) window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',function(){show(true)}); show(true);
+
+  /* theme */
+  var root=document.documentElement, b=$('#theme');
+  function label(){b.textContent=root.dataset.theme==='dark'?'Light':'Dark'}
+  b.onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';label();try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+  label();
+
+  /* publication filter */
+  $$('[data-f]').forEach(function(x){x.onclick=function(){
+    $$('[data-f]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});
+    $$('#pubs>li').forEach(function(li){li.style.display=x.dataset.f==='all'||li.dataset.t.split(' ').includes(x.dataset.f)?'':'none'});
+  }});
+
+  /* rainfall-runoff model */
+  var DT=.25, AREA=10;
+  function storm(P,shape){var s=shape.reduce(function(a,c){return a+c},0);return shape.map(function(v){return v/s*P})}
+  function run(rain,CN,lag,hours){
+    var S=25400/CN-254, Ia=.2*S, cum=0, prev=0, N=Math.round(hours/DT), q=new Array(N+1).fill(0), k=lag/3;
+    var ex=rain.map(function(r){cum+=r;var Q=cum>Ia?Math.pow(cum-Ia,2)/(cum+.8*S):0,d=Q-prev;prev=Q;return d});
+    function G(t){var x=t/k;return t<=0?0:1-Math.exp(-x)*(1+x+x*x/2)}      /* S-curve, n = 3 */
+    ex.forEach(function(e,i){for(var j=i;j<N;j++) q[j+1]+=e*(G((j-i+1)*DT)-G((j-i)*DT))/DT*AREA/3.6});
+    return {q:q,runoff:prev};
+  }
+  function draw(svg,rain,q,o){
+    var W=900,H=o.h,L=o.axes?48:0,R=o.axes?48:0,B=H-(o.axes?34:2),n=q.length-1,s='';
+    var X=function(i){return L+i/n*(W-L-R)}, Y=function(v){return B-v/o.qmax*(B-14)};
+    if(o.axes) for(var g=0;g<=4;g++){var v=o.qmax*g/4;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+(+v.toFixed(1))+'</text>'}
+    rain.forEach(function(r,i){s+='<rect x="'+(X(i)+.8)+'" y="0" width="'+(X(1)-X(0)-1.6)+'" height="'+(r/DT/o.imax*H*.42)+'" fill="var(--rain)"/>'});
+    var d=q.map(function(v,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join('');
+    s+='<path d="'+d+'L'+X(n)+' '+B+'L'+X(0)+' '+B+'Z" fill="var(--fill)"/><path d="'+d+'" fill="none" stroke="var(--water)" stroke-width="3" stroke-linejoin="round"/>';
+    if(o.axes){for(var h=0;h<=n*DT;h+=6)s+='<text x="'+X(h/DT)+'" y="'+(H-12)+'" text-anchor="middle">'+h+' h</text>';
+      s+='<text x="'+(W-R)+'" y="'+(B-8)+'" text-anchor="end">Streamflow, m³/s (left axis)</text><text x="'+(X(24)+10)+'" y="14">Rainfall, peak '+(Math.max.apply(0,rain)/DT).toFixed(0)+' mm/h</text>'}
+    svg.innerHTML=s;
+  }
+  /* hero: two bursts */
+  var hs=[];for(var i=0;i<60;i++)hs.push(Math.exp(-Math.pow((i-14)/5,2))*.6+Math.exp(-Math.pow((i-36)/4,2))+.05*(1+Math.sin(i*2.3)));
+  var hr=storm(120,hs),hq=run(hr,80,2.6,30);
+  draw($('#heroChart'),hr,hq.q,{h:250,qmax:Math.max.apply(0,hq.q)*1.45,imax:Math.max.apply(0,hr)/DT});
+
+  /* demo: 6 h symmetric storm */
+  var ds=[];for(i=0;i<24;i++)ds.push(Math.exp(-Math.pow((i-11.5)/5,2)));
+  function nice(x){var p=Math.pow(10,Math.floor(Math.log10(x)));return [1,2,4,6,8,10].map(function(m){return m*p}).find(function(v){return v>=x})}
+  function demo(){
+    var P=+$('#p').value,CN=+$('#cn').value,lag=+$('#lag').value;
+    $('#pO').textContent=P+' mm';$('#cnO').textContent=CN;$('#lagO').textContent=lag+' h';
+    var r=storm(P,ds),m=run(r,CN,lag,30),pk=Math.max.apply(0,m.q);
+    draw($('#demoChart'),r,m.q,{h:340,axes:true,qmax:nice(Math.max(pk*1.25,1)),imax:120});
+    $('#result').innerHTML='Peak flow <b>'+pk.toFixed(1)+' m³/s</b>'+(pk>.05?' at hour <b>'+(m.q.indexOf(pk)*DT).toFixed(1)+'</b>':'')+'. Runoff <b>'+m.runoff.toFixed(0)+' mm</b>, or '+(m.runoff/P*100).toFixed(0)+'% of the rainfall.';
+    window._check={P:P,CN:CN,runoff:m.runoff,vol:m.q.reduce(function(a,c){return a+c},0)*DT*3.6/AREA};
+  }
+  ['p','cn','lag'].forEach(function(id){$('#'+id).addEventListener('input',demo)});demo();
+})();
+</script>
+</body>
+</html>
