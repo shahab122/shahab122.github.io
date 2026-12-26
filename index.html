@@ -62,6 +62,11 @@ figcaption{margin-top:.6rem}
 .title{font-weight:600}
 .item{padding:1.5rem 0;border-top:1px solid var(--line)}
 .item p:last-child{margin:0}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:.9rem 0;font:700 1.15rem Bitter,Georgia,serif}
+summary:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.talks{list-style:none;margin:0;padding:0 0 1rem}
+.talks li{padding:0 0 1.1rem}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem}
 .demo{background:var(--panel);border-radius:8px;padding:1.5rem}
 .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-bottom:1.2rem}
@@ -75,6 +80,7 @@ section.page{padding-bottom:4rem}
 section.page>h1{margin-top:2.8rem;font-size:2.1rem}
 footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.92rem}
 @media(max-width:700px){
+  header{position:static}
   .bio,.controls{grid-template-columns:1fr}
   .chart text{font-size:24px}
   .bio figure{order:-1;max-width:190px}
@@ -94,6 +100,8 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
+    <a href="#talks">Talks</a>
+    <a href="#projects">Projects</a>
     <a href="#software">Software</a>
     <a href="#demo">Demo</a>
     <a href="#teaching">Teaching</a>
@@ -123,6 +131,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
         <li><a href="https://scholar.google.com/citations?user=vH-jPHUAAAAJ">Google Scholar</a></li>
         <li><a href="https://orcid.org/0000-0002-5423-5855">ORCID</a></li>
         <li><a href="https://github.com/shahab122">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/md-shahabul-alam/">LinkedIn</a></li>
         <li><a href="https://uwf.edu/hmcse/departments/civil-engineering-and-construction-management/faculty/dr-md-shahabul-alam.html">UWF profile</a></li>
       </ul>
     </div>
@@ -136,19 +145,40 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   <h2>News</h2>
   <!-- To add news, copy one <li> line and edit it -->
   <ul class="rows">
+    <li><span class="when">Dec 2026</span><span><a href="https://doi.org/10.1111/1752-1688.70180">Paper on National Water Model performance for hydrologic extremes</a> published in JAWRA.</span></li>
+    <li><span class="when">Dec 2026</span><span>Session chair and convener at the AGU Fall Meeting: Extreme Weather and Hydroclimatic Hazards in South Asia.</span></li>
     <li><span class="when">2026</span><span>Received a faculty award at the UWF Faculty Awards Celebration.</span></li>
-    <li><span class="when">2026</span><span>Presentation on tile-based calibration in the NextGen framework at the EWRI Congress.</span></li>
     <li><span class="when">Feb 2026</span><span><a href="https://doi.org/10.1111/1752-1688.70093">Paper on evaluating hydrologic models under extreme events</a> published in JAWRA.</span></li>
     <li><span class="when">Sep 2025</span><span><a href="https://doi.org/10.1016/j.envsoft.2025.106666">NextGen In A Box paper</a> published in Environmental Modelling &amp; Software.</span></li>
     <li><span class="when">Aug 2025</span><span>Joined the University of West Florida as Assistant Professor.</span></li>
   </ul>
 
+  <h2>Experience</h2>
+  <ul class="rows">
+    <li><span class="when">2025–present</span><span><b>Assistant Professor</b>, University of West Florida, Fort Walton Beach, FL</span></li>
+    <li><span class="when">2023–2025</span><span><b>Research Scientist</b>, Alabama Water Institute, University of Alabama</span></li>
+    <li><span class="when">2022–2023</span><span><b>Postdoc/Visiting Scientist</b>, Alabama Water Institute, University of Alabama</span></li>
+    <li><span class="when">2020–2022</span><span><b>Postdoctoral Research Hydrologist</b>, Pacific Climate Impacts Consortium, University of Victoria, Canada</span></li>
+    <li><span class="when">2013–2020</span><span><b>Research Assistant</b>, University of Saskatchewan, Canada</span></li>
+    <li><span class="when">2005–2018</span><span><b>Assistant Engineer, then Sub-Divisional Engineer</b>, Bangladesh Water Development Board, with study leave for graduate degrees</span></li>
+  </ul>
+
   <h2>Education</h2>
   <ul class="rows">
-    <li><span class="when">Ph.D.</span><span>Civil, Geological and Environmental Engineering, University of Saskatchewan, Canada</span></li>
-    <li><span class="when">M.Sc.</span><span>Civil, Geological and Environmental Engineering, University of Saskatchewan, Canada</span></li>
-    <li><span class="when">Master</span><span>Water Resources Engineering, KU Leuven and VU Brussels, Belgium (VLIR-UOS scholarship)</span></li>
-    <li><span class="when">B.Sc.</span><span>Civil Engineering, Bangladesh University of Engineering and Technology (BUET)</span></li>
+    <li><span class="when">2015–2020</span><span><b>Ph.D., Civil, Geological and Environmental Engineering</b>, University of Saskatchewan, Canada<br><span class="muted">Spatial and Temporal Variability in the Water Balance of Oil Sands Mine Reclamation Covers</span></span></li>
+    <li><span class="when">2013–2014</span><span><b>M.Sc., Civil and Geological Engineering</b>, University of Saskatchewan, Canada<br><span class="muted">Construction of the Intensity-Duration-Frequency (IDF) Curves under Climate Change</span></span></li>
+    <li><span class="when">2008–2010</span><span><b>Master of Water Resources Engineering</b>, KU Leuven and Vrije Universiteit Brussel, Belgium<br><span class="muted">Assessment of IWRM adaptive measures to reduce the flood risks due to urbanization and climate change</span></span></li>
+    <li><span class="when">1998–2003</span><span><b>B.Sc., Civil Engineering</b>, Bangladesh University of Engineering and Technology (BUET)<br><span class="muted">Accumulation of arsenic in agricultural soil and paddy plant samples</span></span></li>
+  </ul>
+
+  <h2>Scholarships and awards</h2>
+  <ul class="rows">
+    <li><span class="when">2026</span><span>UWF faculty award, UWF Faculty Awards Celebration</span></li>
+    <li><span class="when">2018–2020</span><span>Clarence R. Forsberg Memorial Scholarship (two years), University of Saskatchewan</span></li>
+    <li><span class="when">2016–2017</span><span>Saskatchewan Innovation and Opportunity Scholarship, Government of Saskatchewan</span></li>
+    <li><span class="when">2013–2014</span><span>Devolved Scholarship, University of Saskatchewan</span></li>
+    <li><span class="when">2008–2010</span><span>VLIR-UOS Scholarship, Belgian Government</span></li>
+    <li><span class="when">1998–2003</span><span>University Dean's Scholarship for Academic Excellence, BUET</span></li>
   </ul>
 </section>
 
@@ -186,6 +216,8 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   </div>
   <!-- To add a paper, copy one <li>. data-t takes any of: eval ml climate mine -->
   <ul class="rows" id="pubs">
+    <li data-t="eval ml"><span class="when">2026</span><div><div class="title"><a href="https://doi.org/10.1111/1752-1688.70180">Benchmarking National Water Model Performance for Hydrologic Extremes Using Basin Attributes and Hydrologic Signatures</a></div><div><b>M. S. Alam</b>, S. A. Koriche, R. C. Johnson, S. Naser Neisary, P. Raghav, B. Tebbey, A. J. Khattak, M. Kumar, S. J. Burian</div><div class="muted">Journal of the American Water Resources Association, 62, e70180</div></div></li>
+    <li data-t="eval ml"><span class="when">2026</span><div><div class="title">Assessing AORC Relative to Daymet and NLDAS for Streamflow Prediction Across Process-Based and Deep Learning Models Over the CONUS</div><div>M. S. Fathi, K. A. Salvi, A. Gupta, M. Kumar, <b>M. S. Alam</b>, S. A. Koriche, S. J. Burian</div><div class="muted">Journal of Hydrology X, accepted</div></div></li>
     <li data-t="eval"><span class="when">2026</span><div><div class="title"><a href="https://doi.org/10.1111/1752-1688.70093">Model-Agnostic Framework for Evaluating Hydrological Models Under Extreme Events Across the Contiguous United States</a></div><div><b>M. S. Alam</b>, R. Johnson, S. Naser Neisary, J. Halgren, S. Burian</div><div class="muted">Journal of the American Water Resources Association, 62, e70093</div></div></li>
     <li data-t="eval"><span class="when">2025</span><div><div class="title"><a href="https://doi.org/10.1016/j.envsoft.2025.106666">NextGen In A Box (NGIAB): Open-Source Containerization of the NextGen Framework to Enable Community-Driven Hydrology Modeling</a></div><div>A. Patel, J. Halgren, Z. Wills, N. Frazier, and others including <b>M. S. Alam</b></div><div class="muted">Environmental Modelling &amp; Software, 193, 106666</div></div></li>
     <li data-t="ml eval"><span class="when">2025</span><div><div class="title"><a href="https://doi.org/10.1016/j.envsoft.2025.106459">A Post-Processing Machine Learning Framework for Bias-Correcting National Water Model Outputs by Accounting for Dominant Streamflow Drivers</a></div><div>S. Naser Neisary, R. C. Johnson, <b>M. S. Alam</b>, S. J. Burian</div><div class="muted">Environmental Modelling &amp; Software, 190, 106459</div></div></li>
@@ -195,7 +227,136 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     <li data-t="mine eval"><span class="when">2020</span><div><div class="title"><a href="https://doi.org/10.5194/hess-24-735-2020">Characterizing Uncertainty in the Hydraulic Parameters of Oil Sands Mine Reclamation Covers and Its Influence on Water Balance Predictions</a></div><div><b>M. S. Alam</b>, S. L. Barbour, M. Huang</div><div class="muted">Hydrology and Earth System Sciences, 24, 735–759</div></div></li>
     <li data-t="climate mine"><span class="when">2018</span><div><div class="title"><a href="https://doi.org/10.1175/JHM-D-17-0230.1">The Impact of Climate Change on the Water Balance of Oil Sands Reclamation Covers and Natural Soil Profiles</a></div><div><b>M. S. Alam</b>, S. L. Barbour, A. Elshorbagy, M. Huang</div><div class="muted">Journal of Hydrometeorology, 19, 1731–1752</div></div></li>
     <li data-t="climate"><span class="when">2015</span><div><div class="title"><a href="https://doi.org/10.1016/j.jhydrol.2015.05.059">Quantification of the Climate Change-Induced Variations in Intensity–Duration–Frequency Curves in the Canadian Prairies</a></div><div><b>M. S. Alam</b>, A. Elshorbagy</div><div class="muted">Journal of Hydrology, 527, 990–1005</div></div></li>
+    <li data-t=""><span class="when">2014</span><div><div class="title">Conserving Wetlands: Valuation of Indirect Use Benefits of a Wetland of Dhaka</div><div>R. Rafiq, <b>M. S. Alam</b>, M. M. Rahman, I. Islam</div><div class="muted">International Journal of Environmental Science and Development, 5(1), 64–69</div></div></li>
   </ul>
+
+  <!-- To hide papers that are not yet accepted, delete from here to "END UNDER REVIEW" -->
+  <h2>Under review</h2>
+  <ul class="rows">
+    <li><span class="when">2026</span><div><div class="title">Machine-Learning Assessment of Frequency-Dependent Relationships Between Asphalt Mixture Characteristics and Tire–Pavement Noise</div><div><b>M. S. Alam</b>, S. Kocak, M. Umer, O. F. Hamim, M. A. Karim</div><div class="muted">Submitted to Transportation Research Part D</div></div></li>
+    <li><span class="when">2026</span><div><div class="title">Can Mass-Conserving Neural Hydrologic Models Identify Transferable Catchment Drainage Responses?</div><div>A. C. Amanambu, M. Abdelkader, C. Ibebuchi, A. Olusola, M. R. Rahman, <b>M. S. Alam</b>, B. Tulu</div><div class="muted">Under review, Hydrology and Earth System Sciences</div></div></li>
+    <li><span class="when">2026</span><div><div class="title">Dry-Period Streamflow Variance Scaling and Heavy Tails Improve Conditional Low-Flow Predictions</div><div>A. C. Amanambu, <b>M. S. Alam</b></div><div class="muted">Under review, Water Resources Research</div></div></li>
+    <li><span class="when">2026</span><div><div class="title">Advances in Large-Domain Hydrologic Modeling and Prediction: Current Status and Future Research Needs</div><div>M. P. Clark, J. M. Frame, K. Jennings, W. Knoben, and others including <b>M. S. Alam</b></div><div class="muted">Under review, Water Resources Research</div></div></li>
+  </ul>
+  <!-- END UNDER REVIEW -->
+
+  <h2>Technical reports</h2>
+  <ul class="rows">
+    <li><span class="when">2025</span><span><b>Preparing the inputs and tools required to support the climate change modeling chain for application to water resources analysis in the Souris River watershed.</b> Report for the International Joint Commission.</span></li>
+    <li><span class="when">2023</span><span><b>Climate downscaling for adaptation planning in the Souris River Watershed.</b> Report for the International Joint Commission.</span></li>
+    <li><span class="when">2023</span><span><b>A technique for creating drought severity-duration-frequency curves and synthesizing corresponding streamflow for water supply system planning and design.</b> Report for the National Integrated Drought Information System.</span></li>
+    <li><span class="when">2017</span><span><b>Numerical modeling of the impact of cover thickness on the long-term water balance of reclamation soil covers over lean oil sands overburden.</b> Report for Syncrude Canada Ltd.</span></li>
+    <li><span class="when">2015</span><span><b>Analyzing the variations in intensity-duration-frequency (IDF) curves in the city of Saskatoon under climate change.</b> CANSIM Series Report CAN-15-01, University of Saskatchewan.</span></li>
+  </ul>
+</section>
+
+<!-- ==================== TALKS ==================== -->
+<section class="page" id="talks">
+  <h1>Conference presentations</h1>
+  <details open><summary>2026 <span class="muted">(5)</span></summary>
+  <ul class="talks">
+    <li><div class="title">Precipitation-Regime-Informed Calibration and Cross-Regime Validation of Hydrologic Models in the Next Generation Water Resources Modeling Framework</div><div class="small"><b>Alam, M.S.</b>, Khattak, A.J., and La Follette, P.</div><div class="small muted">American Geophysical Union Fall Meeting 2026, San Francisco, CA, December 7-11</div></li>
+    <li><div class="title">Evaluating Regionally Dominant Flood-Generating Storm Conditions in Alabama Using a Synthetic Storm Ensemble</div><div class="small">Song, J., <b>Alam, M.S.</b>, and Burian, S.</div><div class="small muted">American Geophysical Union Fall Meeting 2026, San Francisco, CA, December 7-11</div></li>
+    <li><div class="title">Flood Intelligence for South Asia: Integrating Multi-Source Earth Observations with Near Real Time Impact Assessment</div><div class="small">Hamidi, S.M. E., <b>Alam, M.S.</b>, Peter, B.G., Moftakhari, H., and Moradkhani, H.</div><div class="small muted">American Geophysical Union Fall Meeting 2026, San Francisco, CA, December 7-11</div></li>
+    <li><div class="title">CAMELS-MORPH: Connecting Large-Sample Hydrology, Fluvial Geomorphology, and Flood Response</div><div class="small">Amanambu, A., <b>Alam, M.S.</b>, Song, J.</div><div class="small muted">Southeastern Division of the American Association of Geographers Conference, Tuscaloosa, AL, November 22-23</div></li>
+    <li><div class="title">How Well Does the National Water Model Capture Hydrograph Patterns, Timing, and Magnitude of Extreme Events in the Gulf Coast?</div><div class="small"><b>Alam, M.S.</b>, Johnson, R. J., Khattak, A. J., Neisary, S.N., and Burian, S.J.</div><div class="small muted">Alabama Water Resources Conference, Orange Beach, AL, September 8-11</div></li>
+  </ul></details>
+  <details open><summary>2025 <span class="muted">(13)</span></summary>
+  <ul class="talks">
+    <li><div class="title">Tiled Calibration Framework for Hydrological Models Using Land Use and Land Cover Variability</div><div class="small"><b>Alam, M.S.</b>, Koriche, S.A., La Follette, P., Khattak, A.J., Ogden, F.L., Neisary, S.N., Kumar, M., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2025, New Orleans, LA, December 15-19</div></li>
+    <li><div class="title">Optimizing Hydrological Predictions in the NextGen Framework: A Systematic Evaluation of Hydrofabric and HRU Discretization</div><div class="small">Koriche, S.A., <b>Alam, M.S.</b>, Ogden, F.L., Khattak, A.J., Kumar, M., Cunningham, J., La Follette, P., Liu, H., Halgren, J.S., Patel, A., Patel, T., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2025, New Orleans, LA, December 15-19</div></li>
+    <li><div class="title">Including preferential flow in the Next Generation Water Resources Modeling Framework</div><div class="small">La Follette, P., Khattak, A.J., Ogden, F.L., McEachran, Z.P., Frazier, N.J., Raney, A.A., Horvath, S., Koriche, S.A., <b>Alam, M.S.</b>, and Nieber, J.L.</div><div class="small muted">American Geophysical Union Fall Meeting 2025, New Orleans, LA, December 15-19</div></li>
+    <li><div class="title">Using Machine Learning to Diagnose and Bias-Correct NextGen Framework Limitations</div><div class="small">Neisary, S.N., Cunningham, J., <b>Alam, M.S.</b>, Johnson, R., Halgren, J.S., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2025, New Orleans, LA, December 15-19</div></li>
+    <li><div class="title">Evaluating the Reliability of Flood Inundation Mapping in Ungauged Locations Using Observed, Modeled, and Machine Learning-Based Hydrologic Data</div><div class="small">Song, J., Alipour, R.S., Neisary, S.N., <b>Alam, M.S.</b>, Halgren, J.S., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2025, New Orleans, LA, December 15-19</div></li>
+    <li><div class="title">Analysis of Reservoir Impact on Hydrological Drought Severity</div><div class="small">Neisary, S.N., <b>Alam, M.S.</b>, Cunningham, J., Halgren, J.S., and Burian, S.J.</div><div class="small muted">AWRA 2025 Annual Water Resources Conference, Westminster, CO, November 10-12</div></li>
+    <li><div class="title">Framework for an Integrated Hydrologic Atlas: Synthesizing Risks and Opportunities for Water Resource Management</div><div class="small">Koriche, S.A., Wasankar, N., Suresh, A., Shao, W., Tabassum, A., <b>Alam, M.S.</b>, Song, J., and Burian, S.J.</div><div class="small muted">AWRA 2025 Annual Water Resources Conference, Westminster, CO, November 10-12</div></li>
+    <li><div class="title">Investigating model reliability: A twofold evaluation of the National Water Model using time series and extreme events</div><div class="small"><b>Alam, M.S.</b>, Johnson, R., Neisary, S.N., Tebbey, B., Koriche, S.A., and Burian, S.J.</div><div class="small muted">Alabama Water Resources Conference, Orange Beach, AL, September 3-5</div></li>
+    <li><div class="title">Rethinking model reliability: A dual evaluation of the National Water Model using time series and extreme events</div><div class="small"><b>Alam, M.S.</b>, Neisary, S.N., Briton, T., Koriche, S.A., Khattak, A.J., Ogden, F.L., Kumar, M., Johnson, R.J., and Burian, S.J.</div><div class="small muted">National Hydrologic Warning Council Conference 2025, Tucson, AZ, June 16-20</div></li>
+    <li><div class="title">Multi-model predictions of design low flow conditions in the Great Salt Lake basin using NextGen Water Resources Modeling Framework</div><div class="small"><b>Alam, M.S.</b>, Koriche, S.A., Khattak, A.J., Kumar, M., Johnson, R.J., Neisary, S.N., and Burian, S.J.</div><div class="small muted">2025 World Environmental &amp; Water Resources Congress, Anchorage, AK, May 18-21</div></li>
+    <li><div class="title">Enhancing catchment based hydrological model performance through dynamic sub-discretization using land surface attributes</div><div class="small">Koriche, S.A., <b>Alam, M.S.</b>, Khattak, A.J., Liu, H., Kumar, M., and Burian, S.J.</div><div class="small muted">2025 World Environmental &amp; Water Resources Congress, Anchorage, AK, May 18-21</div></li>
+    <li><div class="title">Advancing hydrologic modeling through community-driven development: The NextGen Framework</div><div class="small">Burian, S.J., Halgren, J.S., Patel, A., <b>Alam, M.S.</b>, Koriche, S.A., Laser, J., Wills, Z., and Frazier, N.</div><div class="small muted">2025 World Environmental &amp; Water Resources Congress, Anchorage, AK, May 18-21</div></li>
+    <li><div class="title">Advancing Hydrological Forecasting through Multi-Model Evaluation of Conceptual Functional Equivalent Models and the National Water Model</div><div class="small">Koriche, S.A., <b>Alam, M.S.</b>, Khattak, A.J., Ogden, F.L., Kumar, M., and Burian, S.J.</div><div class="small muted">Hydrologic Ensemble Prediction EXperiment (HEPEX) Workshop 2025, Tuscaloosa, AL, March 25-27</div></li>
+  </ul></details>
+  <details><summary>2024 <span class="muted">(18)</span></summary>
+  <ul class="talks">
+    <li><div class="title">Investigating the Roles of Basin Attributes and Hydrologic Signatures in Predicting Extreme Hydrological Events using the Conceptual Functional Equivalent to the National Water Model</div><div class="small"><b>Alam, M.S.</b>, Koriche, S.A., Khattak, A.J., Johnson, R., Feng, X., Ogden, F.L., Kumar, M., Cunningham, J., Neisary, S.N., Halgren, J.S., Patel, A., Patel, T., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2024, Washington DC, December 9-13</div></li>
+    <li><div class="title">Enhancing Hydrologic Process Representation in the CFE Model through Nash-Cascade Reservoirs: A Comparative Analysis of CFE 1.0 and CFE 2.0</div><div class="small">Koriche, S.A., <b>Alam, M.S.</b>, Khattak, A.J., Feng, X., Ogden, F.L., Kumar, M., Cunningham, J., Halgren, J.S., Patel, A., Patel, T., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2024, Washington DC, December 9-13</div></li>
+    <li><div class="title">Advancing Hydrological Modeling: CIROH’s NextGen In A Box (NGIAB) and Enhanced Tools for Community-Driven Research</div><div class="small">Patel, A., Halgren, J.S., Frazier, N., Willis, Z., Lee, B., Laser, J., <b>Alam, M.S.</b>, Cunningham, J., Bustamante, G.R., Patel, T., Singh, M., Karimiziarani, S., Bangalore, P., Ames, D., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2024, Washington DC, December 9-13</div></li>
+    <li><div class="title">Machine Learning Post-Processing Enhances National Water Model Accuracy in Watersheds with Extensive Water Infrastructure</div><div class="small">Neisary, S.N., Johnson, R., <b>Alam, M.S.</b>, and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2024, Washington DC, December 9-13</div></li>
+    <li><div class="title">Combining Large-Domain meteorological datasets and remote sensing products in a Machine Learning framework to create high spatial resolution snow-water-equivalent maps</div><div class="small">Johnson, R., Liljestrand, D., Gindi, V., Markin, H., Neisary, S.N., and <b>Alam, M.S.</b></div><div class="small muted">American Geophysical Union Fall Meeting 2024, Washington DC, December 9-13</div></li>
+    <li><div class="title">Advancing Community NextGen and NextGen In A Box (NGIAB) – Paving the Pathway to Operations</div><div class="small">Patel, A., Halgren, J.S., Carver, J., <b>Alam, M.S.</b></div><div class="small muted">CIROH Annual Science Meeting, Tuscaloosa, AL, October 14-17</div></li>
+    <li><div class="title">Investigating Model Structure and Land Surface and Forcing Heterogeneities in the NextGen Framework</div><div class="small">Burian, S.J., Kumar, M., <b>Alam, M.S.</b>, Koriche, S.A., Ogden, F.L., Khattak, A.J., Feng, X.</div><div class="small muted">CIROH Annual Science Meeting, Tuscaloosa, AL, October 14-17</div></li>
+    <li><div class="title">Machine Learning Post-Processing Enhances NWM Accuracy in Watersheds with Extensive Water Infrastructure</div><div class="small">Johnson, R., <b>Alam, M.S.</b>, Neisary, S.N., Halgren, J., and Burian, S.J.</div><div class="small muted">CIROH Annual Science Meeting, Tuscaloosa, AL, October 14-17</div></li>
+    <li><div class="title">Evaluating the National Water Model’s Predictive Ability for Extreme Hydrological Events Across HUC-Level Watersheds in Alabama</div><div class="small"><b>Alam, M.S.</b>, Johnson, R., Neisary, S.N., Halgren, J., Patel, A., Tebbey, B., Koriche, S.A., Kumar, M., and Burian, S.J.</div><div class="small muted">Alabama Water Resources Conference, Orange Beach, AL, September 4-6</div></li>
+    <li><div class="title">Machine Learning Post-Processing Enhances NWM Accuracy by Over 30% in Watersheds with Extensive Water Infrastructure</div><div class="small">Neisary, S.N., Johnson, R., <b>Alam, M.S.</b>, and Burian, S.J.</div><div class="small muted">Alabama Water Resources Conference, Orange Beach, AL, September 4-6</div></li>
+    <li><div class="title">Community Streamflow Evaluation System (CSES): Developing a Python-based Tool and Tethys-based web app</div><div class="small"><b>Alam, M.S.</b>, Johnson, R., Romero, G., Swain, N., and Burian, S.J.</div><div class="small muted">Cooperative Institute for Research to Operations in Hydrology Developers Conference, Salt Lake City, UT, May 29-June 1</div></li>
+    <li><div class="title">A Comprehensive Study of Multi-Year Hydrological Droughts in the Great Salt Lake Basin</div><div class="small">Neisary, S.N, Johnson, R., <b>Alam, M.S.</b>, and Burian, S.J.</div><div class="small muted">2024 World Environmental &amp; Water Resources Congress, Milwaukee, WI, May 19-22</div></li>
+    <li><div class="title">Strategies for evaluating the performance of hydrologic models in predicting flood and drought events</div><div class="small"><b>Alam, M.S.</b>, Johnson, R.J., Neisary, S.N., Halgren, J.S., and Burian, S.J.</div><div class="small muted">2024 World Environmental &amp; Water Resources Congress, Milwaukee, WI, May 19-22</div></li>
+    <li><div class="title">Coupling Machine Learning with the National Water Model to Account for the Impacts of Water Resources Infrastructure: Improving Streamflow Prediction Skill to Enhance Great Salt Lake Management</div><div class="small">Johnson, R., Neisary, S.N, <b>Alam, M.S.</b>, and Burian, S.J.</div><div class="small muted">2024 World Environmental &amp; Water Resources Congress, Milwaukee, WI, May 19-22</div></li>
+    <li><div class="title">Model structure selection for the flood and drought predictions using the NextGen Framework based on the extreme event simulations</div><div class="small"><b>Alam, M.S.</b>, Halgren, J.S., Johnson, R., Patel, A., Cunningham, J., Denno, M., Lamont, S., Neisary, S.N., Kumar, M., and Burian, S.J.</div><div class="small muted">American Water Resources Association Spring Conference 2024, Tuscaloosa, AL, April 8-10</div></li>
+    <li><div class="title">Developing a workflow for climate change hydrologic impacts assessment and adaptation planning for a transboundary watershed</div><div class="small">Luo, X., <b>Alam, M.S.</b>, Rajulapati, C., Giambelluca, T., Clark, M.P., Papalexiou, S.M., Pietroniro, A., Kumar, M., and Burian, S.J.</div><div class="small muted">American Water Resources Association Spring Conference 2024, Tuscaloosa, AL, April 8-10</div></li>
+    <li><div class="title">Improving NWM Predictions in Watersheds with Extensive Water Resources Infrastructure</div><div class="small">Neisary, S.N, <b>Alam, M.S.</b>, Johnson, R., and Burian, S.J.</div><div class="small muted">American Water Resources Association Spring Conference 2024, Tuscaloosa, AL, April 8-10</div></li>
+    <li><div class="title">Open Science: Community Streamflow Evaluation System (CSES)</div><div class="small"><b>Alam, M.S.</b>, Johnson, R., Liljestrand, D.</div><div class="small muted">Earth Science Information Partners (ESIP) January (Virtual) Meeting, January 23-26</div></li>
+  </ul></details>
+  <details><summary>2023 <span class="muted">(9)</span></summary>
+  <ul class="talks">
+    <li><div class="title">Streamflow Evaluator Tool (SET) and Streamflow Extreme Event Dataset (SEED): An evaluation framework to investigate hydrological model performance</div><div class="small"><b>Alam, M.S.</b>, Johnson, R., Halgren, J.S., Neisary, S.N., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2023, San Francisco, CA, December 11-15</div></li>
+    <li><div class="title">Analysis of multi-year hydrological drought characteristics in the United States</div><div class="small">Neisary, S.N, <b>Alam, M.S.</b>, Johnson, R., Aziz, D., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2023, San Francisco, CA, December 11-15</div></li>
+    <li><div class="title">Advancing the National Water Model (NWM) to Regionally Dominant Hydrology: A demonstration of open-sources tools and the application of the NWM for water resources management</div><div class="small">Johnson, R., <b>Alam, M.S.</b>, Halgren, J.S., Neisary, S.N., and Burian, S.J.</div><div class="small muted">American Geophysical Union Fall Meeting 2023, San Francisco, CA, December 11-15</div></li>
+    <li><div class="title">Assessing the predictive capability of National Water Model in the coastal and higher-order watersheds in Alabama</div><div class="small"><b>Alam, M.S.</b>, Johnson, R., Halgren, J.S., and Burian, S.J.</div><div class="small muted">Alabama Water Resources Conference, Orange Beach, AL, September 6-8</div></li>
+    <li><div class="title">Investigating the changing patterns of severity and frequency of multi-year hydrological droughts</div><div class="small">Neisary, S.N., <b>Alam, M.S.</b>, Johnson, R., Aziz, D., and Burian, S.J.</div><div class="small muted">Alabama Water Resources Conference, Orange Beach, AL, September 6-8</div></li>
+    <li><div class="title">Streamflow Extreme Event Dataset (SEED): A standardized event-based streamflow dataset to evaluate model performance to extreme hydrological events</div><div class="small"><b>Alam, M.S.</b>, Johnson, R., Halgren, J.S., Neisary, S.N., and Burian, S.J.</div><div class="small muted">National Hydrologic Warning Council Conference 2023, Breckenridge, CO, June</div></li>
+    <li><div class="title">Enhancing the streamflow prediction capability of the National Water Model for predicting future streamflow in a coastal Alabama watershed</div><div class="small"><b>Alam, M.S.</b>, Halgren, J.S., Jain, K., Johnson, R., and Burian, S.J.</div><div class="small muted">2023 World Environmental and Water Resources Congress, Henderson, NV, May 21-25</div></li>
+    <li><div class="title">Impact of climate change on the severity, duration, and frequency of drought in the Great Salt Lake Basin in Utah</div><div class="small"><b>Alam, M.S.</b>, Aziz, D., Neisary, S.N., Johnson, R., Hassan, D., and Burian, S.J.</div><div class="small muted">2023 World Environmental and Water Resources Congress, Henderson, NV, May 21-25</div></li>
+    <li><div class="title">An appraisal of machine and deep learning techniques to forecast streamflow in a snow-dominant catchment</div><div class="small">Neisary, S.N., Aziz, D., <b>Alam, M.S.</b>, and Burian, S.J.</div><div class="small muted">2023 World Environmental and Water Resources Congress, Henderson, NV, May 21-25</div></li>
+  </ul></details>
+  <details><summary>2022 <span class="muted">(1)</span></summary>
+  <ul class="talks">
+    <li><div class="title">Warming water temperature in the coastal rivers of British Columbia due to climate change</div><div class="small"><b>Alam, M.S.</b> and Schnorbus, M.A.</div><div class="small muted">CMOS-CGU-ESC Joint Congress 2022, Saskatoon (Virtual), SK, June 1-3 &amp; 6-8</div></li>
+  </ul></details>
+  <details><summary>2019 <span class="muted">(1)</span></summary>
+  <ul class="talks">
+    <li><div class="title">Long-term performance of oil sands mine reclamation covers under high-resolution climate change projections</div><div class="small"><b>Alam, M.S.</b>, Barbour, S.L., Mingbin, H., and Li, Y.</div><div class="small muted">Tailings and Mine Waste Conference 2019, Vancouver, BC, November 17-20</div></li>
+  </ul></details>
+  <details><summary>2018 <span class="muted">(1)</span></summary>
+  <ul class="talks">
+    <li><div class="title">An evaluation of soil hydraulic parameter uncertainty on the hydrologic performances of oil sands reclamation covers</div><div class="small"><b>Alam, M.S.</b>, Barbour, S.L., and Mingbin, H.</div><div class="small muted">71st Canadian Geotechnical Society Conference, GeoEdmonton 2018, Edmonton, Alberta, September 23-26</div></li>
+  </ul></details>
+  <details><summary>2017 <span class="muted">(3)</span></summary>
+  <ul class="talks">
+    <li><div class="title">An evaluation of parameter uncertainty in the calibration of a Soil-Vegetation-Atmosphere-Transfer (SVAT) model for a reclamation cover on LOS</div><div class="small"><b>Alam, M.S.</b>, Barbour, S.L., Mingbin, H., and Doucette, L.</div><div class="small muted">70th Canadian Geotechnical Society Conference, GeoEdmonton 2017, Ottawa, Ontario, October 2-4</div></li>
+    <li><div class="title">The impact of climate change on the performance of oil sands reclamation covers: A comparison of multiple General Circulation Models and Representative Concentration Pathways</div><div class="small"><b>Alam, M.S.</b>, Barbour, S.L., Elshorbagy, A., and Mingbin, H.</div><div class="small muted">70th Canadian Geotechnical Society Conference, GeoEdmonton 2017, Ottawa, Ontario, October 2-4</div></li>
+    <li><div class="title">Characterizing temporal and spatial variability in Soil-Vegetation-Atmosphere-Transfer (SVAT) modeling of reclamation covers in Northern Alberta, Canada</div><div class="small"><b>Alam, M.S.</b>, Mingbin, H., Barbour, S.L., and Si, B.C.</div><div class="small muted">Computational Modelling of Multi-Uncertainty and Multi-Scale Problems, COMUS17, Eccomas Thematic Conference 2017, Porto, Portugal, September 12-15</div></li>
+  </ul></details>
+  <details><summary>2015 <span class="muted">(1)</span></summary>
+  <ul class="talks">
+    <li><div class="title">Downscaling of extreme precipitation: Proposing a new statistical approach and investigating a taken-for-granted assumption</div><div class="small">Elshorbagy, A. and <b>Alam, M.S.</b></div><div class="small muted">General Assembly of the European Geosciences Union 2015, Vienna, Austria, April 12-17</div></li>
+  </ul></details>
+  <details><summary>2014 <span class="muted">(2)</span></summary>
+  <ul class="talks">
+    <li><div class="title">Uncertainties in future projections of extreme rainfall at fine scales: The role of various sources</div><div class="small">Nazemi, A., <b>Alam, M.S.</b>, and Elshorbagy, A.</div><div class="small muted">The 11th International Conference on Hydroinformatics 2014, New York City, USA, August 17-21</div></li>
+    <li><div class="title">Quantifying the climate change-induced variations in Saskatoon’s intensity-duration-frequency curves using stochastic rainfall generators and K-nearest neighbors</div><div class="small"><b>Alam, M.S.</b>, Nazemi, A., and Elshorbagy, A.</div><div class="small muted">General Assembly of the European Geosciences Union 2014, Vienna, Austria, April 27- May 2</div></li>
+  </ul></details>
+</section>
+
+<!-- ==================== PROJECTS ==================== -->
+<section class="page" id="projects">
+  <h1>Funded projects</h1>
+  <div class="item"><h3>Experiential Environmental Engineering: Field-Based Design of Water and Wastewater Treatment Systems</h3>
+    <p class="small muted">Co-Principal Investigator. UWF HIP Award, $4,000, 1 year</p>
+    <p>Hands-on, field-based design experience for engineering students.</p></div>
+  <div class="item"><h3>Advancing Community NextGen and NextGen In A Box (NGIAB): Paving the Pathway to Operations</h3>
+    <p class="small muted">Co-Principal Investigator. NOAA through CIROH, 2024, $858,624, 1 year</p>
+    <p>Stronger testing for the NextGen framework, so that research advances move into operations faster and operational needs feed back into research.</p></div>
+  <div class="item"><h3>Climate Change Modeling Chain for the Souris River Watershed</h3>
+    <p class="small muted">Co-Principal Investigator. International Joint Commission, 2023, $174,481, 1 year</p>
+    <p>Better bias correction and disaggregation of climate model outputs, a comparison of two downscaling techniques, and an assessment of projection uncertainty for this transboundary basin.</p></div>
+  <div class="item"><h3>Open Science: Community Streamflow Evaluation System (CSES)</h3>
+    <p class="small muted">Principal Investigator. Earth Science Information Partners, 2023, $20,000, 6 months</p>
+    <p>An open-source public interface for evaluating the performance of NHDPlus-based hydrologic models.</p></div>
+  <div class="item"><h3>Model Complexity, Structure, and Land Surface and Forcing Heterogeneities in the NextGen Framework</h3>
+    <p class="small muted">Co-Principal Investigator. NOAA through CIROH, 2022, $497,502, 2 years</p>
+    <p>A protocol for testing how spatial discretization and data heterogeneity affect prediction skill across the hydroclimatic regions of the United States.</p></div>
 </section>
 
 <!-- ==================== SOFTWARE ==================== -->
@@ -237,10 +398,38 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     <li><span class="when">EML 3011</span><span>Mechanics of Materials</span></li>
     <li><span class="when">EML 3016</span><span>Thermal Fluid Systems II</span></li>
   </ul>
-  <h2>University of Alabama, 2022–2025</h2>
-  <ul class="rows"><li><span class="when">CE 571</span><span>Hydrologic Forecasting Praxis Lab</span></li></ul>
-  <h2>University of Saskatchewan, 2013–2019</h2>
-  <p>CE 225, GE 121, CE 315, CE 319 and GE 348</p>
+  <h2>University of Alabama, guest lectures</h2>
+  <ul class="rows">
+    <li><span class="when">2024, 2025</span><span>Hydrologic Forecasting Praxis Lab (CE 571), Water-R2O NSF Research Traineeship</span></li>
+    <li><span class="when">2024</span><span>Hydroclimatology: Accessing National Water Model Forecasting Data, Department of Geography</span></li>
+  </ul>
+  <h2>University of Saskatchewan, teaching assistant, 2013–2019</h2>
+  <ul class="rows">
+    <li><span class="when">CE 225</span><span>Fluid Mechanics</span></li>
+    <li><span class="when">CE 315</span><span>Fluid Mechanics and Hydraulics</span></li>
+    <li><span class="when">CE 319</span><span>Hydrology</span></li>
+    <li><span class="when">GE 124</span><span>Engineering Mechanics I</span></li>
+    <li><span class="when">GE 348</span><span>Engineering Economics</span></li>
+  </ul>
+  <h2>Workshops and professional service</h2>
+  <ul class="rows">
+    <li><span class="when">Dec 2026</span><span>Session chair and convener, AGU Fall Meeting: Extreme Weather and Hydroclimatic Hazards in South Asia, From Climate Drivers to Health Impacts</span></li>
+    <li><span class="when">Jan–May 2026</span><span>HydroLearn Hackathon: developed a teaching module on hydrology and water resources research</span></li>
+    <li><span class="when">2024–2025</span><span>Research lead, Alabama Hydrologic Forecasting System theme, Water-R2O NSF Research Traineeship</span></li>
+    <li><span class="when">Jun 2024</span><span>Session moderator, National Hydrologic Warning Council Conference</span></li>
+    <li><span class="when">2023, 2024</span><span>NGIAB workshop, Running NextGen In A Box, CIROH Developers Conference</span></li>
+    <li><span class="when">May 2024</span><span>Workshop on machine learning post-processing of the National Water Model, CIROH Developers Conference</span></li>
+    <li><span class="when">Apr 2024</span><span>Technical session organizer and moderator, AWRA Conference</span></li>
+    <li><span class="when">Oct 2023</span><span>Moderator, Research Theme 2 project updates, CIROH Science Meeting</span></li>
+  </ul>
+  <h2>Community outreach</h2>
+  <ul class="rows">
+    <li><span class="when">Apr 2026</span><span>Science Showcase, Okaloosa STEMM Academy, Valparaiso, FL</span></li>
+    <li><span class="when">Feb 2026</span><span>Science Showcase, Rocky Bayou Christian School, Niceville, FL</span></li>
+    <li><span class="when">2023</span><span>Judge, student poster competitions, Alabama Water Resources Conference and Alabama Water Institute</span></li>
+    <li><span class="when">2022</span><span>Judge, Three Minute Thesis competition, University of Saskatchewan</span></li>
+  </ul>
+  <p class="muted" style="margin-top:2rem">Member, American Society of Civil Engineers (ASCE)</p>
 </section>
 
 </main>
